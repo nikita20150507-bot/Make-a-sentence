@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0c0f14; --ink:#eaf1ff; --muted:#9aa0a6; --edge:#24304a;
+  --panel:#121722; --accent:#2a36ff; --ok:#20e07a;
+}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+
+.view{display:none;max-width:980px;margin:0 auto;padding:18px}
+.view.active{display:block}
+
+.brand{text-align:center;margin:.4rem 0 1rem;
+  font-size:clamp(28px,6vw,46px);font-weight:800;
+  text-shadow:0 0 10px rgba(63,76,255,.35)}
+.task{text-align:center;margin:.2rem 0 1.2rem;opacity:.92}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.badge{font-size:.9rem;background:linear-gradient(180deg,#161c2a,#0e1320);border:1px solid var(--edge);border-radius:.6rem;padding:.35rem .7rem}
+button{cursor:pointer;border:1px solid var(--edge);border-radius:.8rem;padding:.6rem 1rem;background:#1a2132;color:var(--ink);transition:transform .08s,box-shadow .12s,filter .12s}
+button:hover{box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 12px rgba(63,76,255,.25);transform:translateY(-1px)}
+button:active{transform:none;filter:brightness(.96)}
+button.primary{border-color:var(--accent);background:linear-gradient(180deg,#2a36ff,#1b25b8);box-shadow:0 0 16px rgba(63,76,255,.45)}
+button.ghost{background:transparent}
+
+.menu-grid{display:grid;gap:18px;max-width:720px;margin:12px auto}
+.menu-card{display:grid;place-items:center;padding:28px;border-radius:16px;border:2px solid var(--edge);background:#121722;text-align:center}
+.menu-card .title{font-size:clamp(22px,5vw,36px);margin-bottom:4px}
+.menu-card .subtitle{opacity:.85}
+
+.controls{text-align:center;margin:6px 0 12px}
+
+.board-wrap{display:flex;justify-content:center}
+.board{
+  display:grid;gap:12px;grid-auto-flow:column;justify-content:center
+}
+
+.cell{
+  width:min(18vw,120px);height:min(18vw,120px);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--edge);border-radius:14px;
+  background:#121722;font-size:64px;user-select:none;position:relative
+}
+.cell.empty{background:#0f1424;border-style:dashed;color:#3a4666}
+.cell.selected{border-color:var(--ok);box-shadow:0 0 10px var(--ok)}
+.cell.selected::after{content:"✓";position:absolute;bottom:6px;right:8px;color:var(--ok);font-weight:800;font-size:20px}
+
+/* -------- Black & White mode (канон) -------- */
+body.bw{background:#fff;color:#000}
+body.bw .brand, body.bw .task, body.bw .badge{color:#000;text-shadow:none;background:#fff;border-color:#000}
+body.bw .menu-card{background:#fff;color:#000;border-color:#000}
+body.bw .cell{background:#fff;border-color:#000}
+body.bw .cell.selected{border-color:#000;box-shadow:none}
+body.bw #goBtn{display:none}      /* в B&W оставляем только заголовок, инструкцию, сетку и кнопку B&W */
+body.bw button{background:#fff;color:#000;border-color:#000;box-shadow:none}

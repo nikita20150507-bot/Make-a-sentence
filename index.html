@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Make a sentence emoji</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<section id="menuView" class="view active">
+  <h1 class="brand">Make a Sentence</h1>
+  <div class="menu-grid">
+    <button class="menu-card" data-level="elementary">
+      <div class="title">Elementary</div>
+      <div class="subtitle">4 emojis • 1 row</div>
+    </button>
+    <button class="menu-card" data-level="intermediate">
+      <div class="title">Intermediate</div>
+      <div class="subtitle">7 emojis • 1 row</div>
+    </button>
+  </div>
+</section>
+
+<section id="gameView" class="view">
+  <header class="topbar">
+    <div class="left">
+      <button id="backBtn" class="ghost">← Back</button>
+      <div class="badge" id="levelBadge">Level: —</div>
+    </div>
+    <div class="right">
+      <button id="bwBtn" class="ghost" aria-pressed="false">Black & White</button>
+    </div>
+  </header>
+
+  <h1 class="brand">Make a Sentence</h1>
+  <p id="instruction" class="task">Make a sentence using all the emojis below.</p>
+
+  <div class="controls">
+    <button id="goBtn" class="primary">Go</button>
+  </div>
+
+  <main class="board-wrap">
+    <div id="board" class="board" role="group" aria-label="Sentence words"></div>
+  </main>
+</section>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
